@@ -1,196 +1,139 @@
-<!DOCTYPE html>
-<html lang="en">
+
+<html lang="en-GB">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <style>
         :root {
-            --banner-bg: rgba(13, 17, 23, 0.85);
-            --accent-pink: #FF1493;
-            --accent-glow: rgba(255, 20, 147, 0.4);
-            --text-white: #ffffff;
-            --border-glass: rgba(255, 255, 255, 0.1);
+            /* Light Mode Variables */
+            --banner-bg: rgba(255, 255, 255, 0.8);
+            --banner-text: #1e293b;
+            --page-bg: #f8fafc;
+            --accent: #3b82f6;
+            --glass-border: rgba(0, 0, 0, 0.1);
         }
 
-        /* Floating Banner Container */
-        .top-floating-banner {
+        [data-theme="dark"] {
+            /* Dark Mode Variables */
+            --banner-bg: rgba(15, 23, 42, 0.9);
+            --banner-text: #f1f5f9;
+            --page-bg: #0f172a;
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            margin: 0;
+            padding-top: 50px; /* Space for fixed banner */
+            background-color: var(--page-bg);
+            transition: background 0.3s ease;
+            font-family: 'Inter', system-ui, sans-serif;
+        }
+
+        /* Top Banner */
+        .top-banner {
             position: fixed;
-            top: 15px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 90%;
-            max-width: 700px;
-            height: 50px;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 45px;
             background: var(--banner-bg);
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
-            border: 1px solid var(--border-glass);
-            border-radius: 100px;
+            border-bottom: 1px solid var(--glass-border);
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 0 10px 0 25px;
-            z-index: 10000;
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
-            overflow: hidden;
-            animation: slideDown 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            padding: 0 20px;
+            z-index: 10005;
+            box-sizing: border-box;
+            color: var(--banner-text);
         }
 
-        /* Carousel Wrapper */
-        .carousel-wrapper {
-            flex: 1;
+        /* Auto Carousel */
+        .carousel-container {
+            flex-grow: 1;
             overflow: hidden;
-            position: relative;
-            margin-right: 15px;
-        }
-
-        .carousel-content {
-            display: flex;
             white-space: nowrap;
-            animation: scrollText 15s linear infinite;
+            position: relative;
+            margin: 0 40px;
         }
 
-        .carousel-content span {
-            font-family: 'Segoe UI', Roboto, sans-serif;
+        .carousel-track {
+            display: inline-block;
+            animation: scroll-text 20s linear infinite;
+        }
+
+        .carousel-item {
+            display: inline-block;
             font-size: 0.85rem;
-            color: var(--text-white);
             font-weight: 500;
+            letter-spacing: 0.5px;
+            padding-right: 50px; /* Space between loops */
+        }
+
+        @keyframes scroll-text {
+            from { transform: translateX(0); }
+            to { transform: translateX(-50%); }
+        }
+
+        /* Dark Mode Toggle */
+        .theme-toggle {
+            cursor: pointer;
+            background: var(--glass-border);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 4px 12px;
+            font-size: 0.75rem;
+            color: var(--banner-text);
             display: flex;
             align-items: center;
             gap: 8px;
+            transition: 0.3s;
         }
 
-        /* Launch Button */
-        .banner-btn {
-            background: var(--accent-pink);
-            color: white;
-            border: none;
-            padding: 8px 20px;
-            border-radius: 50px;
-            font-size: 0.8rem;
-            font-weight: 700;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            box-shadow: 0 0 15px var(--accent-glow);
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-
-        .banner-btn:hover {
-            transform: scale(1.05);
-            background: #ff69b4;
-            box-shadow: 0 0 25px var(--accent-glow);
-        }
-
-        /* Modal Overlay for Milkshake */
-        #milkshake-modal {
-            position: fixed;
-            inset: 0;
-            background: rgba(0, 0, 0, 0.9);
-            display: none;
-            z-index: 10001;
-            flex-direction: column;
-            animation: fadeIn 0.3s ease;
-        }
-
-        .modal-header {
-            padding: 15px 25px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background: #161b22;
-        }
-
-        .close-btn {
-            background: #f85149;
-            color: white;
-            border: none;
-            padding: 5px 15px;
-            border-radius: 5px;
-            cursor: pointer;
-            font-weight: bold;
-        }
-
-        #msha-iframe {
-            width: 100%;
-            flex-grow: 1;
-            border: none;
-        }
-
-        /* Animations */
-        @keyframes scrollText {
-            0% { transform: translateX(100%); }
-            100% { transform: translateX(-100%); }
-        }
-
-        @keyframes slideDown {
-            from { transform: translate(-50%, -100px); opacity: 0; }
-            to { transform: translate(-50%, 0); opacity: 1; }
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
-        }
-
-        /* Mobile Adjustments */
-        @media (max-width: 600px) {
-            .carousel-content span { font-size: 0.75rem; }
-            .banner-btn span { display: none; }
-            .banner-btn { padding: 8px 12px; }
+        .theme-toggle:hover {
+            border-color: var(--accent);
         }
     </style>
 </head>
 <body>
 
-    <div class="top-floating-banner">
-        <div class="carousel-wrapper">
-            <div class="carousel-content">
-                <span>
-                    💻 Access your lifestyle, productivity tools and ideas All in one place! 🚀 💡 📈
-                </span>
+    <header class="top-banner">
+        <span style="font-weight: 800; font-size: 1rem; color: var(--accent);">D.</span>
+
+        <div class="carousel-container">
+            <div class="carousel-track">
+                <span class="carousel-item">The Ultimate Beginner-Friendly Blueprint to Start Making Money with AI • </span>
+                <span class="carousel-item">Widgets, tools, templates & creative resources for Bloggers, Creators & Developers • </span>
             </div>
         </div>
-        
-        <button class="banner-btn" onclick="openMilkshake()">
-            <span>Launch Hub</span> ⭐️
-        </button>
-    </div>
 
-    <div id="milkshake-modal">
-        <div class="modal-header">
-            <span style="color:white; font-family: sans-serif; font-weight: bold;">Debeatzgh Hub</span>
-            <button class="close-btn" onclick="closeMilkshake()">✕ Close</button>
+        <div class="theme-toggle" onclick="toggleTheme()" id="theme-btn">
+            <span id="theme-icon">🌙</span> Dark Mode
         </div>
-        <iframe id="msha-iframe" src=""></iframe>
-    </div>
+    </header>
 
     <script>
-        function openMilkshake() {
-            const modal = document.getElementById('milkshake-modal');
-            const iframe = document.getElementById('msha-iframe');
-            
-            // Set source only when clicked to save performance
-            iframe.src = "https://msha.ke/debeatzgh";
-            modal.style.display = "flex";
-            document.body.style.overflow = "hidden"; // Disable scroll
+        function toggleTheme() {
+            const body = document.documentElement;
+            const btn = document.getElementById('theme-btn');
+            const icon = document.getElementById('theme-icon');
+
+            if (body.getAttribute('data-theme') === 'dark') {
+                body.removeAttribute('data-theme');
+                btn.innerHTML = '🌙 Dark Mode';
+            } else {
+                body.setAttribute('data-theme', 'dark');
+                btn.innerHTML = '☀️ Light Mode';
+            }
         }
 
-        function closeMilkshake() {
-            const modal = document.getElementById('milkshake-modal');
-            const iframe = document.getElementById('msha-iframe');
-            
-            modal.style.display = "none";
-            iframe.src = ""; // Stop the iframe content
-            document.body.style.overflow = "auto"; // Re-enable scroll
-        }
+        // Set dark mode as default based on your preference
+        document.documentElement.setAttribute('data-theme', 'dark');
+        document.getElementById('theme-btn').innerHTML = '☀️ Light Mode';
     </script>
 
 </body>
 </html>
+
 
 
 # 🚀 Decode AI Starter Kit
