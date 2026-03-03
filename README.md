@@ -136,11 +136,11 @@
 
 
 
-# 🚀 Decode AI Starter Kit
 
-### The Ultimate Beginner-Friendly Blueprint to Start Making Money with AI
 
-Artificial Intelligence is no longer a futuristic concept. It’s a powerful tool anyone can use — especially side hustlers, students, bloggers, and startup founders.
+# The Ultimate Beginner-Friendly Blueprint to Start Making Money with AI
+
+### Artificial Intelligence is no longer a futuristic concept. It’s a powerful tool anyone can use — especially side hustlers, students, bloggers, and startup founders.
 
 But here’s the problem:
 
