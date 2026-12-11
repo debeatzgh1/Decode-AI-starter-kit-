@@ -484,10 +484,10 @@
 <div id="formModal" role="dialog" aria-modal="true" aria-label="eBook PDF request form">
   <div id="formCard">
     <div id="formHead">
-      <h4>Get the eBooks — Fill the form</h4>
+      <h4>Blog — Fill the form</h4>
       <button id="closeForm">Close ✖</button>
     </div>
-    <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSe6vLDKHaToG1S65kzvC1RUgQMKkFDk8hj3CB5RazTs5Vi5zg/viewform?embedded=true" title="Request eBooks"></iframe>
+    <iframe src="https://debeatzgh2.blogspot.com/2025/06/how-to-start-ai-freelance-service-with.html" title="Request eBooks"></iframe>
   </div>
 </div>
 
